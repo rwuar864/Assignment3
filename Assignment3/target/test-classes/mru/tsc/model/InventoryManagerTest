@@ -1,0 +1,79 @@
+package controller;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import model.Toy;
+
+public class InventoryManagerTest {
+
+    @TempDir
+    Path tempDir;
+
+    private InventoryManager manager;
+
+    @BeforeEach
+    public void setUp() throws IOException {
+
+        // Create a temporary toys file for testing
+        Path file = tempDir.resolve("toys.txt");
+
+        String toyData =
+                "0123456789;Test Figure;Hasbro;10.0;5;3+;Action\n" +
+                "1123456789;Out of Stock Figure;Hasbro;10.0;0;3+;Action";
+
+        Files.writeString(file, toyData);
+
+        // Load the temporary file
+        manager = new InventoryManager(file.toString());
+    }
+
+    @Test
+    public void testLoadToys() {
+
+        assertEquals(2, manager.getToys().size());
+    }
+
+    @Test
+    public void testSearchBySerialNumber() {
+
+        assertEquals(1, manager.searchBySerialNumber("0123456789").size());
+    }
+
+    @Test
+    public void testSearchByName() {
+
+        assertEquals(1, manager.searchByName("Test Figure").size());
+    }
+
+    @Test
+    public void testSearchByType() {
+
+        assertEquals(2, manager.searchByType("Figure").size());
+    }
+
+    @Test
+    public void testPurchaseToy() {
+
+        Toy toy = manager.searchBySerialNumber("0123456789").get(0);
+
+        assertTrue(manager.purchase(toy));
+        assertEquals(4, toy.getAvailableCount());
+    }
+
+    @Test
+    public void testPurchaseOutOfStockToy() {
+
+        Toy toy = manager.searchBySerialNumber("1123456789").get(0);
+
+        assertFalse(manager.purchase(toy));
+        assertEquals(0, toy.getAvailableCount());
+    }
+}

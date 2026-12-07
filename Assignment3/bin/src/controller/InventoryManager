@@ -1,0 +1,236 @@
+
+package controller;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.util.ArrayList;
+import exceptions.NegativePriceException;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import model.Toy;
+import model.Figure;
+import model.Animal;
+import model.BoardGame;
+import model.Puzzle;
+
+public class InventoryManager {
+
+    private ArrayList<Toy> toys; // list holding every toy type
+    private String fileName; // stores name of inventory file
+
+    /**
+     * Creates an InventoryManager and loads the toys from the file.
+     *
+     * @param fileName the name of the inventory file
+     */
+    public InventoryManager(String fileName) {
+        this.fileName = fileName;
+        toys = new ArrayList<Toy>();
+        loadToys(); // loads the toys when inventory is created
+    }
+
+    /**
+     * Reads the toy information from the text file and adds
+     * each toy to the ArrayList.
+     */
+    public void loadToys() {
+        toys.clear(); // clears the list
+
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader(fileName));
+            String line = reader.readLine(); // reads the first line
+
+            while (line != null) { // continues until there are no more lines
+
+                if (!line.trim().isEmpty()) { // skips empty lines
+                    Toy toy = parseToy(line); // converts line into a toy object
+
+                    if (toy != null) {
+                        toys.add(toy); // adds toy to list
+                    }
+                }
+
+                line = reader.readLine();
+            }
+
+            reader.close();
+
+        } catch (Exception e) {
+            System.out.println("Error reading toys file." + e.getMessage());
+        }
+    }
+
+    /**
+     * Creates a toy object based on the first digit of its serial number.
+     * The toy information is separated using semicolons.
+     *
+     * @param line the line of information read from the file
+     * @return the correct toy object based on its serial number
+     * @throws NegativePriceException if the toy has a negative price
+     */
+    private Toy parseToy(String line) throws NegativePriceException {
+
+        String[] toyInfo = line.split(";"); // separates info using semicolons
+
+        String serialNumber = toyInfo[0].trim(); // gets the serial number
+        String name = toyInfo[1].trim(); // gets the toy name
+        String brand = toyInfo[2].trim(); // gets the brand
+
+        double price = Double.parseDouble(toyInfo[3].trim()); // gets the price
+        int count = Integer.parseInt(toyInfo[4].trim()); // gets quantity
+        String age = toyInfo[5].trim(); // gets age
+
+        char firstDigit = serialNumber.charAt(0); // gets first digit of serial number
+
+        // Figures have serial numbers starting with 0 or 1
+        if (firstDigit == '0' || firstDigit == '1') {
+
+            String classification = toyInfo[6].trim();
+
+            return new Figure(serialNumber, name, brand, price,
+                    count, age, classification);
+        }
+
+        // Animals have serial numbers starting with 2 or 3
+        else if (firstDigit == '2' || firstDigit == '3') {
+
+            String material = toyInfo[6].trim();
+            String size = toyInfo[7].trim();
+
+            return new Animal(serialNumber, name, brand, price,
+                    count, age, material, size);
+        }
+
+        // Puzzles have serial numbers starting with 4, 5, or 6
+        else if (firstDigit == '4' || firstDigit == '5'
+                || firstDigit == '6') {
+
+            String puzzleType = toyInfo[6].trim();
+
+            return new Puzzle(serialNumber, name, brand, price,
+                    count, age, puzzleType);
+        }
+
+        // Board games have serial numbers starting with 7, 8, or 9
+        else if (firstDigit == '7' || firstDigit == '8' || firstDigit == '9') {
+
+            String[] playerNumbers = toyInfo[6].split("-");
+
+            int minPlayers = Integer.parseInt(playerNumbers[0].trim());
+            int maxPlayers = Integer.parseInt(playerNumbers[1].trim());
+
+            String designers = toyInfo[7].trim();
+
+            return new BoardGame(serialNumber, name, brand, price,
+                    count, age, minPlayers, maxPlayers, designers);
+        }
+
+        return null;
+    }
+
+    /**
+     * Gets the list of toys currently in the inventory.
+     *
+     * @return the ArrayList containing all toys
+     */
+    public ArrayList<Toy> getToys() {
+        return toys;
+    }
+
+    /**
+     * Searches for a toy using its serial number.
+     *
+     * @param serialNumber the serial number to search for
+     * @return a list of toys matching the serial number
+     */
+    public ArrayList<Toy> searchBySerialNumber(String serialNumber) {
+
+        ArrayList<Toy> results = new ArrayList<Toy>();
+
+        for (Toy toy : toys) {
+            if (toy.getSerialNumber().equalsIgnoreCase(serialNumber.trim())) {
+                results.add(toy);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Searches for toys using their names.
+     * The search can match part of a toy's name.
+     *
+     * @param name the toy name to search for
+     * @return a list of toys matching the name
+     */
+    public ArrayList<Toy> searchByName(String name) {
+
+        ArrayList<Toy> results = new ArrayList<Toy>();
+
+        for (Toy toy : toys) {
+            if (toy.getName().toLowerCase().contains(name.toLowerCase())) {
+                results.add(toy);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Searches for toys based on their type.
+     *
+     * @param type the type of toy to search for
+     * @return a list of toys matching the requested type
+     */
+    public ArrayList<Toy> searchByType(String type) {
+
+        ArrayList<Toy> results = new ArrayList<Toy>();
+
+        for (Toy toy : toys) {
+
+            if (type.equalsIgnoreCase("Figure") && toy instanceof Figure) {
+                results.add(toy);
+            }
+
+            else if (type.equalsIgnoreCase("Animal") && toy instanceof Animal) {
+                results.add(toy);
+            }
+
+            else if (type.equalsIgnoreCase("Puzzle") && toy instanceof Puzzle) {
+                results.add(toy);
+            }
+
+            else if ((type.equalsIgnoreCase("BoardGame")
+                    || type.equalsIgnoreCase("Board Game"))
+                    && toy instanceof BoardGame) {
+                results.add(toy);
+            }
+        }
+
+        return results;
+    }
+
+    /**
+     * Purchases one toy if it is in the inventory and available.
+     * Reduces the available quantity by one.
+     *
+     * @param toy the toy being purchased
+     * @return true if the purchase was successful, false otherwise
+     */
+    public boolean purchase(Toy toy) {
+
+        if (toy != null && toys.contains(toy)) {
+
+            // Checks that the toy is available
+            if (toy.getAvailableCount() > 0) {
+
+                // Reduces the available quantity by one
+                toy.setAvailableCount(toy.getAvailableCount() - 1);
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+}

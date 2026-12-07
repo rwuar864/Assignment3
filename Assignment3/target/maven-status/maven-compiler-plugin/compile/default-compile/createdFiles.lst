@@ -1,0 +1,7 @@
+mru/tsc/model/BoardGame.class
+mru/tsc/model/Animal.class
+mru/tsc/exceptions/NegativePriceException.class
+mru/tsc/model/Figure.class
+mru/tsc/model/Toy.class
+mru/tsc/exceptions/MinPlayersGreaterThanMaxException.class
+mru/tsc/model/Puzzle.class
