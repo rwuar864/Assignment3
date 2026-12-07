@@ -31,6 +31,12 @@ public class Puzzle extends Toy {
     }
 
     //getters and setters 
+ 
+    @Override
+    public String getType() {
+        return "Puzzle";
+    }
+
 
     public String getPuzzleType(){
         return puzzleType;
@@ -40,15 +46,9 @@ public class Puzzle extends Toy {
         this.puzzleType = puzzleType;
     }
 
-    @Override 
-    public String toString(){
-        return "Serial Number: " + getSerialNumber()
-            + "\nName: " + getName()
-            + "\nBrand: " + getBrand()
-            + "\nPrice: " + getPrice()
-            + "\nAvailable Count: " + getAvailableCount()
-            + "\nAge Appropriate: " + getAgeAppropriate()
-            + "\nPuzzle Type: " + puzzleType;
+    @Override
+    public String toString() {
+        return super.toString() + "\nPuzzle Type: " + puzzleType;
     }
 
 }
