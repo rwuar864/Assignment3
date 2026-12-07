@@ -28,4 +28,14 @@ public class PuzzleTest {
 
         assertEquals("3D", puzzle.getPuzzleType());
     }
+    
+    @Test
+    public void testGetType() throws NegativePriceException {
+        Puzzle puzzle = new Puzzle(
+            "12345", "Jigsaw Puzzle", "ToyBrand",
+            15.0, 8, "6+", "Jigsaw"
+        );
+
+        assertEquals("Puzzle", puzzle.getType());
+    }
 }
