@@ -189,13 +189,13 @@ public class SearchTab {
 
         if (rbSerial.isSelected()) {
             searchtype = "Serial Number";
-            query = txtSerial.getText().trim();
+            query = txtSerial.getText();
         } else if (rbName.isSelected()) {
         	searchtype = "Name";
-            query = txtName.getText().trim();
+            query = txtName.getText();
         } else {
         	searchtype = "Type";
-            query = txtType.getText().trim();
+            query = txtType.getText();
         }
 
         if (query.isEmpty()) {
@@ -270,6 +270,12 @@ public class SearchTab {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+
+    public BorderPane getView() {
+        return view;
+    }
+
 
 
     public BorderPane getView() {
