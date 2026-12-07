@@ -29,6 +29,11 @@ public class Figure extends Toy {
 
         this.classification = classification;
     }
+    
+    @Override
+    public String getType() {
+        return "Figure";
+    }
 
     //getters and setters 
 
@@ -39,16 +44,10 @@ public class Figure extends Toy {
     public void setClassification(String classification){
         this.classification = classification;
     }
-
-    @Override 
-    public String toString(){
-        return "Serial Number: " + getSerialNumber()
-            + "\nName: " + getName()
-            + "\nBrand: " + getBrand()
-            + "\nPrice: " + getPrice()
-            + "\nAvailable Count: " + getAvailableCount()
-            + "\nAge Appropriate: " + getAgeAppropriate()
-            + "\nClassification: " + classification;
+    
+    @Override
+    public String toString() {
+        return super.toString() + "\nClassification: " + classification;
     }
 
 }
