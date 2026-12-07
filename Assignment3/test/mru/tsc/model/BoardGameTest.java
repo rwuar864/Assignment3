@@ -1,7 +1,6 @@
 package mru.tsc.model;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-import mru.tsc.exceptions.NegativePriceException;
 import mru.tsc.exceptions.MinPlayersGreaterThanMaxException;
 
 
@@ -93,6 +92,16 @@ public class BoardGameTest {
         assertThrows(IllegalArgumentException.class, () -> {
             game.setMinPlayers(8);
         });
+    }
+    
+    @Test
+    public void testGetType() throws Exception {
+        BoardGame game = new BoardGame(
+            "12345", "Monopoly", "Hasbro",
+            30.0, 5, "8+", 2, 6, "Charles Darrow"
+        );
+
+        assertEquals("BoardGame", game.getType());
     }
 }
 
