@@ -25,6 +25,8 @@ public abstract class Toy {
  * @param availableCount the number of toys available
  * @param ageAppropriate the recommended age group for the toy
  * @throws NegativePriceException if the price is negative
+ * @throws IllegalArgumentException if the available count is negative
+
  */
 
     //constructor 
@@ -34,6 +36,9 @@ public abstract class Toy {
 
         if(price<0){
             throw new NegativePriceException("Price cannot be negative.");
+        }
+        if (availableCount < 0) {
+            throw new IllegalArgumentException("Available count cannot be negative.");
         }
 
         this.serialNumber = serialNumber;
@@ -59,6 +64,9 @@ public abstract class Toy {
     * @param serialNumber the new serial number
     */
    
+    public abstract String getType();
+    
+    
     public String getSerialNumber(){
         return serialNumber;
     }
@@ -87,11 +95,11 @@ public abstract class Toy {
     return price;
     }
 
-
-    public void setPrice(double price){
-        if (price < 0){
-            throw new IllegalArgumentException("Price cannot be negative.");
+    public void setPrice(double price) throws NegativePriceException {
+        if (price < 0) {
+            throw new NegativePriceException("Price cannot be negative.");
         }
+
         this.price = price;
     }
 
@@ -99,7 +107,11 @@ public abstract class Toy {
         return availableCount;
     }
 
-    public void setAvailableCount( int availableCount){
+    public void setAvailableCount(int availableCount) {
+        if (availableCount < 0) {
+            throw new IllegalArgumentException("Available count cannot be negative.");
+        }
+
         this.availableCount = availableCount;
     }
 
@@ -109,6 +121,16 @@ public abstract class Toy {
 
     public void setAgeAppropriate(String ageAppropriate){
         this.ageAppropriate = ageAppropriate;
+    }
+    
+    @Override
+    public String toString() {
+        return "Serial Number: " + serialNumber
+                + "\nName: " + name
+                + "\nBrand: " + brand
+                + "\nPrice: " + price
+                + "\nAvailable Count: " + availableCount
+                + "\nAge Appropriate: " + ageAppropriate;
     }
 
 }
