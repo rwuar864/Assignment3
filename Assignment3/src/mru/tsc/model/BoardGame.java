@@ -34,6 +34,10 @@ public class BoardGame extends Toy {
             throws NegativePriceException, MinPlayersGreaterThanMaxException{
         super(serialNumber,name, brand,price,availableCount, ageAppropriate);
     
+        // added
+        if (minPlayers < 1 || maxPlayers < 1) {
+            throw new IllegalArgumentException("Player counts must be greater than zero.");
+        }
         
         if(minPlayers > maxPlayers){
             throw new MinPlayersGreaterThanMaxException(
@@ -46,6 +50,12 @@ public class BoardGame extends Toy {
         this.designers = designers;
     }
 
+    // added
+    @Override
+    public String getType() {
+        return "BoardGame";
+    }
+    
     //getters and setters
 
     public int getMinPlayers(){
@@ -53,6 +63,11 @@ public class BoardGame extends Toy {
     }
 
     public void setMinPlayers(int minPlayers){
+    	
+    	if (minPlayers < 1) {
+            throw new IllegalArgumentException("Minimum players must be greater than zero.");
+        }
+
         if (minPlayers > maxPlayers){
             throw new IllegalArgumentException(
                 "Minimum players cannot be greater than maximum players.");
@@ -66,6 +81,10 @@ public class BoardGame extends Toy {
     }
 
     public void setMaxPlayers(int maxPlayers){
+    	if (maxPlayers < 1) {
+            throw new IllegalArgumentException("Maximum players must be greater than zero.");
+        }
+    	
         if(minPlayers > maxPlayers){
             throw new IllegalArgumentException(
                 "Minimum players cannot be greater than maximum players. ");
@@ -82,17 +101,13 @@ public class BoardGame extends Toy {
         this.designers = designers;
     }
 
-    @Override 
-    public String toString(){
-        return "Serial Number: " + getSerialNumber()
-            + "\nName: " + getName()
-            + "\nBrand: " + getBrand()
-            + "\nPrice: " + getPrice()
-            + "\nAvailable Count: " + getAvailableCount()
-            + "\nAge Appropriate: " + getAgeAppropriate()
-            + "\nMinimum Players: " + minPlayers
-            + "\nMaximum Players: " + maxPlayers
-            + "\nDesigners: " + designers;
+    //replaced
+    @Override
+    public String toString() {
+        return super.toString()
+                + "\nMinimum Players: " + minPlayers
+                + "\nMaximum Players: " + maxPlayers
+                + "\nDesigners: " + designers;
     }
 
 }
