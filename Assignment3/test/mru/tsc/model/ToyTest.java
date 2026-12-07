@@ -59,8 +59,21 @@ public class ToyTest {
             20.0, 5, "3+", "Cotton", "Small"
         );
 
-        assertThrows(IllegalArgumentException.class, () -> {
+        assertThrows(NegativePriceException.class, () -> {
             animal.setPrice(-10.0);
+        });
+    }
+    
+    @Test
+    public void testNegativeAvailableCount() throws NegativePriceException {
+
+        Animal animal = new Animal(
+            "12345", "Teddy Bear", "ToyBrand",
+            20.0, 5, "3+", "Cotton", "Small"
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            animal.setAvailableCount(-5);
         });
     }
 }
