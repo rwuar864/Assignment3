@@ -7,7 +7,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import mru.tsc.exceptions.NegativePriceException;
-import java.io.FileWriter;
 import java.io.PrintWriter;
 import mru.tsc.model.Toy;
 import mru.tsc.model.Figure;
