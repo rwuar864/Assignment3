@@ -557,9 +557,4 @@ public class SearchTab {
         return view;
     }
 
-
-
-    public BorderPane getView() {
-        return view;
-    }
 }

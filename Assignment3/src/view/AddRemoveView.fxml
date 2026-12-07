@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns="http://javafx.com/javafx/17"
+         xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="controller.AddRemoveController">
+         
+         <tabs>
+
+         <Tab text="Add Toy" closable="false">
+         <ScrollPane fitToWidth="true">
+         <content>
+          <VBox spacing="12">
+                        <padding>
+                            <Insets top="20" right="25" bottom="20" left="25"/>
+                        </padding>
+
+                        <Label text="Add a New Toy"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+                        <GridPane hgap="12" vgap="12">
+
+                            <Label text="Toy Type:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="toyTypeComboBox"
+                                      promptText="Select toy type"
+                                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Serial Number:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="serialNumberField"
+                                       promptText="Serial number"
+                                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Name:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="nameField"
+                                       promptText="Toy name"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Brand:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="brandField"
+                                       promptText="Brand"
+                                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Price:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="priceField"
+                                       promptText="Price"
+                                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Available Quantity:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="quantityField"
+                                       promptText="Quantity"
+                                       GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <Label text="Age Range:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <TextField fx:id="ageField"
+                                       promptText="Age range"
+                                       GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                            <Label text="Figure Classification:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                            <TextField fx:id="classificationField"
+                                       GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                            <Label text="Animal Material:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                            <TextField fx:id="materialField"
+                                       GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                            <Label text="Animal Size:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                            <TextField fx:id="sizeField"
+                                       GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+                            <Label text="Puzzle Type:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                            <TextField fx:id="puzzleTypeField"
+                                       GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+
+                            <Label text="Minimum Players:" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+                            <TextField fx:id="minPlayersField"
+                                       GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+                            <Label text="Maximum Players:" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+                            <TextField fx:id="maxPlayersField"
+                                       GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+
+                            <Label text="Designers:" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
+                            <TextField fx:id="designersField"
+                                       GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+
+                        </GridPane>
+
+                        <Button text="Add Toy" onAction="#addToy" maxWidth="180"/>
+
+                        <Label fx:id="addMessageLabel" wrapText="true"/>
+
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </Tab>
+
+        <!-- REMOVE TOY TAB -->
+        <Tab text="Remove Toy" closable="false">
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="25" right="25" bottom="25" left="25"/>
+                </padding>
+
+                <Label text="Remove a Toy"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+                <Label text="Enter the serial number of the toy you want to remove:"/>
+
+                <TextField fx:id="removeSerialNumberField"
+                           promptText="Toy serial number"
+                           maxWidth="350"/>
+
+                <Button text="Remove Toy"
+                        onAction="#removeToy"
+                        maxWidth="180"/>
+
+                <Label fx:id="removeMessageLabel" wrapText="true"/>
+
+            </VBox>
+        </Tab>
+
+    </tabs>
+</TabPane>

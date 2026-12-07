@@ -9,6 +9,9 @@ import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.fxml.FXMLLoader;
+import java.io.IOException;
+import controller.AddRemoveController;
 
 /**
  * Main layout container for the JavaFX Toy Store interface.
@@ -38,10 +41,9 @@ public class MainView {
         tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
         Tab homeTab = new Tab("Home", searchTab.getView());
-        Tab addToyTab = new Tab("Add Toy", buildPlaceholder("Add Toy"));
-        Tab removeToyTab = new Tab("Remove Toy", buildPlaceholder("Remove Toy"));
+        Tab manageTab = new Tab("Add / Remove", loadAddRemoveView());
 
-        tabPane.getTabs().addAll(homeTab, addToyTab, removeToyTab);
+        tabPane.getTabs().addAll(homeTab, manageTab);
 
         Label welcomeLabel = new Label("Welcome To Toy Store Company");
         welcomeLabel.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2933;");
@@ -62,6 +64,27 @@ public class MainView {
             }
         });
     }
+
+    private Parent loadAddRemoveView() {
+    try {
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/view/AddRemoveView.fxml")
+        );
+
+        Parent view = loader.load();
+
+        AddRemoveController addRemoveController = loader.getController();
+        addRemoveController.setInventoryManager(controller);
+
+        return view;
+
+    } catch (IOException e) {
+        e.printStackTrace();
+        return new VBox(new Label("Could not load Add/Remove interface."));
+    }
+}
+
+
 
     private VBox buildPlaceholder(String message) {
         VBox box = new VBox(new Label(message));
