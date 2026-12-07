@@ -49,8 +49,7 @@ public class BoardGame extends Toy {
         this.maxPlayers = maxPlayers;
         this.designers = designers;
     }
-
-    // added
+    
     @Override
     public String getType() {
         return "BoardGame";
@@ -100,8 +99,7 @@ public class BoardGame extends Toy {
     public void setDesigners(String designers){
         this.designers = designers;
     }
-
-    //replaced
+    
     @Override
     public String toString() {
         return super.toString()
