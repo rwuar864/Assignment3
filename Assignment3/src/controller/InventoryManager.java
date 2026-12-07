@@ -355,14 +355,25 @@ public class InventoryManager {
         
     }
         
-        //fix these later lol
+        public List<Toy> searchToys(String mode, String query) {
+            if (mode == null || query == null) {
+                return new ArrayList<>();
+            }
 
-		public List<Toy> searchToys(String mode, String query) {
+            String trimmed = query.trim();
+            if (trimmed.isEmpty()) {
+                return new ArrayList<>();
+            }
 
-			return null;
-		}
+            return switch (mode.trim()) {
+                case "Serial Number" -> searchBySerialNumber(trimmed);
+                case "Name" -> searchByName(trimmed);
+                case "Type" -> searchByType(trimmed);
+                default -> new ArrayList<>();
+            };
+        }
 
-		public boolean buyToy(Toy selected) {
-			
-			return false;
-		}}
+        public boolean buyToy(Toy selected) {
+            return purchase(selected);
+        }
+}
