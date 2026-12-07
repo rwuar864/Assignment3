@@ -50,4 +50,14 @@ public class AnimalTest {
 
         assertEquals("Large", animal.getSize());
     }
+    
+    @Test
+    public void testGetType() throws NegativePriceException {
+        Animal animal = new Animal(
+            "12345", "Teddy Bear", "ToyBrand",
+            20.0, 5, "3+", "Cotton", "Small"
+        );
+
+        assertEquals("Animal", animal.getType());
+    }
 }
