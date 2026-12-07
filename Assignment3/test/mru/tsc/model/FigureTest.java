@@ -28,4 +28,14 @@ public class FigureTest {
 
         assertEquals("Fantasy", figure.getClassification());
     }
+    
+    @Test
+    public void testGetType() throws NegativePriceException {
+        Figure figure = new Figure(
+            "12345", "Action Figure", "ToyBrand",
+            25.0, 10, "8+", "Superhero"
+        );
+
+        assertEquals("Figure", figure.getType());
+    }
 }
