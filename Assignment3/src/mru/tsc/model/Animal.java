@@ -33,6 +33,11 @@ public class Animal extends Toy {
         this.size = size;
     }
 
+    @Override
+    public String getType() {
+        return "Animal";
+    }
+    
     public String getMaterial(){
         return material;
     }
@@ -49,16 +54,10 @@ public class Animal extends Toy {
         this.size = size;
     }
 
+  
     @Override
-    public String toString(){
-        return "Serial Number: " + getSerialNumber()
-            + "\nName: " + getName()
-            + "\nBrand: " + getBrand()
-            + "\nPrice: " + getPrice()
-            + "\nAvailable Count: " + getAvailableCount()
-            + "\nAge Appropriate: " + getAgeAppropriate()
-            + "\nMaterial: " + material
-            + "\nSize: " + size;
+    public String toString() {
+        return super.toString() + "\nMaterial: " + material + "\nSize: " + size;
     }
 
 
